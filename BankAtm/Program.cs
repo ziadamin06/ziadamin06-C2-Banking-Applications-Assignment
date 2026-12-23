@@ -45,6 +45,9 @@ const decimal dailyLimit = 10000m;
 
 decimal totalWithdrawn = 0m;
 
+const decimal maxDeposit = 20000m;
+decimal totalDeposited = 0m;
+
 int notes200 = 20;
 int notes100 = 30;
 
@@ -138,9 +141,70 @@ while (isRunning)
                 break;
             }
         case 3:
-            Console.WriteLine("Deposit Cash");
-            break;
+            {
+                Console.Write("Enter number of banknotes: ");
 
+                if (!int.TryParse(Console.ReadLine(), out int noteCount)
+                    || noteCount <= 0)
+                {
+                    Console.WriteLine("Invalid number of banknotes.");
+                    break;
+                }
+
+                decimal depositAmount = 0m;
+                int accepted200 = 0;
+                int accepted100 = 0;
+
+                for (int i = 0; i < noteCount; i++)
+                {
+                    Console.Write($"Enter banknote {i + 1}: ");
+
+                    if (!int.TryParse(Console.ReadLine(), out int note)
+                        || (note != 100 && note != 200))
+                    {
+                        Console.WriteLine("Invalid banknote. Rejected.");
+                        continue;
+                    }
+
+                    if (depositAmount + note > maxDeposit)
+                    {
+                        Console.WriteLine("Deposit limit exceeded.");
+                        break;
+                    }
+
+                    depositAmount += note;
+
+                    if (note == 200)
+                    {
+                        accepted200++;
+                    }
+                    else
+                    {
+                        accepted100++;
+                    }
+
+                    Console.WriteLine("Banknote accepted.");
+                }
+
+                if (depositAmount == 0)
+                {
+                    Console.WriteLine("No deposit was made.");
+                    break;
+                }
+
+                Console.WriteLine($"Accepted total: {depositAmount:N2} EGP");
+
+                balance += depositAmount;
+                totalDeposited += depositAmount;
+
+                notes200 += accepted200;
+                notes100 += accepted100;
+
+                Console.WriteLine("Deposit successful.");
+                Console.WriteLine($"Current balance: {balance:N2} EGP");
+
+                break;
+            }
         case 4:
             isRunning = false;
             Console.WriteLine("Thank you for using the ATM!");
