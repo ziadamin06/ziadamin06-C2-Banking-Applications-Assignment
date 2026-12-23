@@ -207,11 +207,35 @@ while (isRunning)
             }
         case 4:
             isRunning = false;
-            Console.WriteLine("Thank you for using the ATM!");
             break;
 
         default:
             Console.WriteLine("Invalid option. Please try again.");
             break;
     }
+
 }
+string balanceStatus;
+
+if (balance > openingBalance)
+{
+    balanceStatus = "Increased";
+}
+else if (balance < openingBalance)
+{
+    balanceStatus = "Decreased";
+}
+else
+{
+    balanceStatus = "Unchanged";
+}
+
+Console.WriteLine("\n===== SESSION SUMMARY =====");
+
+Console.WriteLine($"Opening balance : {openingBalance:N2} EGP");
+Console.WriteLine($"Total withdrawn : {totalWithdrawn:N2} EGP");
+Console.WriteLine($"Total deposited : {totalDeposited:N2} EGP");
+Console.WriteLine($"Final balance   : {balance:N2} EGP");
+Console.WriteLine($"Balance status  : {balanceStatus}");
+
+Console.WriteLine("\nThank you for using the ATM!");
