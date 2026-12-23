@@ -39,6 +39,15 @@ if (!isAuthenticated)
 const decimal openingBalance = 15000m;
 decimal balance = openingBalance;
 
+const decimal minWithdrawal = 100m;
+const decimal maxWithdrawal = 5000m;
+const decimal dailyLimit = 10000m;
+
+decimal totalWithdrawn = 0m;
+
+int notes200 = 20;
+int notes100 = 30;
+
 bool isRunning = true;
 
 while (isRunning)
@@ -64,9 +73,70 @@ while (isRunning)
             break;
 
         case 2:
-            Console.WriteLine("Withdraw Cash");
-            break;
+            {
+                Console.Write("Enter amount to withdraw: ");
 
+                if (!decimal.TryParse(Console.ReadLine(), out decimal amount))
+                {
+                    Console.WriteLine("Invalid amount.");
+                    break;
+                }
+
+                if (amount < minWithdrawal)
+                {
+                    Console.WriteLine("Minimum withdrawal is 100 EGP.");
+                    break;
+                }
+
+                if (amount > maxWithdrawal)
+                {
+                    Console.WriteLine("Maximum withdrawal is 5000 EGP.");
+                    break;
+                }
+
+                if (amount % 100 != 0)
+                {
+                    Console.WriteLine("Amount must be a multiple of 100.");
+                    break;
+                }
+
+                if (amount > balance)
+                {
+                    Console.WriteLine("Insufficient balance.");
+                    break;
+                }
+
+                if (amount > dailyLimit - totalWithdrawn)
+                {
+                    Console.WriteLine("Daily withdrawal limit exceeded.");
+                    break;
+                }
+
+                int required200 = Math.Min((int)(amount / 200), notes200);
+
+                decimal remainingAmount = amount - required200 * 200;
+
+                int required100 = (int)(remainingAmount / 100);
+
+                if (required100 > notes100)
+                {
+                    Console.WriteLine("ATM cannot provide the exact amount.");
+                    break;
+                }
+
+                balance -= amount;
+                totalWithdrawn += amount;
+
+                notes200 -= required200;
+                notes100 -= required100;
+
+                Console.WriteLine("Withdrawal successful.");
+                Console.WriteLine($"Take: {required200} x 200 EGP");
+                Console.WriteLine($"Take: {required100} x 100 EGP");
+                Console.WriteLine($"Current balance: {balance:N2} EGP");
+
+                break;
+            }
         case 3:
             Console.WriteLine("Deposit Cash");
             break;
