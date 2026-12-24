@@ -159,19 +159,6 @@ if (applicationDate.Day < employmentStartDate.Day)
     employmentMonths--;
 }
 
-Console.WriteLine("\n===== CUSTOMER PROFILE =====");
-
-Console.WriteLine($"Customer reference: {customerReference}");
-Console.WriteLine($"Application date: {applicationDate:dd/MM/yyyy}");
-Console.WriteLine($"Full name: {fullName}");
-Console.WriteLine($"National ID: {maskedNationalId}");
-Console.WriteLine($"Email: {email}");
-Console.WriteLine($"Email provider: {emailProvider}");
-Console.WriteLine($"Date of birth: {dateOfBirth:dd/MM/yyyy}");
-Console.WriteLine($"Age: {age} years");
-Console.WriteLine($"Employment start date: {employmentStartDate:dd/MM/yyyy}");
-Console.WriteLine($"Employment duration: {employmentMonths} months");
-
 decimal monthlyInterestRate = annualInterestRate / 100m / 12m;
 
 decimal reducingInstallment;
@@ -208,14 +195,6 @@ decimal updatedDebtRatio =
 
 decimal remainingIncome =
     monthlyNetIncome - monthlyLivingExpenses - totalMonthlyDebt;
-
-Console.WriteLine("\n===== FINANCIAL ASSESSMENT =====");
-
-Console.WriteLine($"Disposable income: {disposableIncome:N2} EGP");
-Console.WriteLine($"Current debt ratio: {currentDebtRatio:F2}%");
-Console.WriteLine($"Total monthly debt: {totalMonthlyDebt:N2} EGP");
-Console.WriteLine($"Updated debt ratio: {updatedDebtRatio:F2}%");
-Console.WriteLine($"Remaining income: {remainingIncome:N2} EGP");
 
 decimal annualRate = annualInterestRate / 100m;
 
@@ -279,25 +258,6 @@ else
 {
     lowerCostPlan = "Both plans cost the same";
 }
-
-Console.WriteLine("\n===== FINANCING PLANS COMPARISON =====");
-
-Console.WriteLine("\nFlat Interest Plan");
-Console.WriteLine($"Monthly installment: {flatInstallment:N2} EGP");
-Console.WriteLine($"Total interest: {flatTotalInterest:N2} EGP");
-Console.WriteLine($"Total repayment: {flatTotalRepayment:N2} EGP");
-
-Console.WriteLine("\nReducing Balance Plan");
-Console.WriteLine($"Monthly installment: {reducingInstallment:N2} EGP");
-Console.WriteLine($"Total interest: {reducingTotalInterest:N2} EGP");
-Console.WriteLine($"Total repayment: {reducingTotalRepayment:N2} EGP");
-
-Console.WriteLine("\nDifferences");
-Console.WriteLine($"Monthly installment difference: {installmentDifference:N2} EGP");
-Console.WriteLine($"Total interest difference: {interestDifference:N2} EGP");
-Console.WriteLine($"Total repayment difference: {repaymentDifference:N2} EGP");
-
-Console.WriteLine($"\nLower total cost: {lowerCostPlan}");
 
 bool isApproved = true;
 string rejectionReasons = "";
@@ -363,19 +323,70 @@ else
     riskLevel = "Unacceptable Risk";
 }
 
-Console.WriteLine("\n===== RISK AND ELIGIBILITY =====");
+Console.WriteLine(new string('=', 95));
+Console.WriteLine("        SMART LOAN MANAGEMENT SYSTEM - FINANCING REPORT");
+Console.WriteLine(new string('=', 95));
 
-Console.WriteLine($"Risk classification: {riskLevel}");
+Console.WriteLine($"Customer Reference: {customerReference}");
+Console.WriteLine($"Application Date: {applicationDate:dd/MM/yyyy}");
 
-if (isApproved)
+Console.WriteLine(new string('-', 95));
+Console.WriteLine("CUSTOMER PROFILE");
+
+Console.WriteLine($"Full Name: {fullName}");
+Console.WriteLine($"National ID: {maskedNationalId}");
+Console.WriteLine($"Email: {email}");
+Console.WriteLine($"Email Provider: {emailProvider}");
+Console.WriteLine($"Date of Birth: {dateOfBirth:dd/MM/yyyy}");
+Console.WriteLine($"Age: {age} years");
+Console.WriteLine($"Employment Start Date: {employmentStartDate:dd/MM/yyyy}");
+Console.WriteLine($"Employment Duration: {employmentMonths} months");
+
+Console.WriteLine(new string('-', 95));
+Console.WriteLine("REQUESTED FINANCING");
+
+Console.WriteLine($"Financing Amount: {requestedAmount:N2} EGP");
+Console.WriteLine($"Financing Duration: {durationMonths} months");
+Console.WriteLine($"Annual Interest Rate: {annualInterestRate:F2}%");
+
+Console.WriteLine(new string('-', 95));
+Console.WriteLine("FINANCIAL POSITION");
+
+Console.WriteLine($"Monthly Net Income: {monthlyNetIncome:N2} EGP");
+Console.WriteLine($"Monthly Living Expenses: {monthlyLivingExpenses:N2} EGP");
+Console.WriteLine($"Existing Monthly Debt Payments: {existingMonthlyDebt:N2} EGP");
+Console.WriteLine($"Disposable Income Before Financing: {disposableIncome:N2} EGP");
+Console.WriteLine($"Current Debt-to-Income Ratio: {currentDebtRatio:F2}%");
+Console.WriteLine($"Total Monthly Debt After Financing: {totalMonthlyDebt:N2} EGP");
+Console.WriteLine($"Updated Debt-to-Income Ratio: {updatedDebtRatio:F2}%");
+Console.WriteLine($"Remaining Monthly Income: {remainingIncome:N2} EGP");
+
+Console.WriteLine(new string('-', 95));
+Console.WriteLine("FINANCING PLANS COMPARISON");
+
+Console.WriteLine(
+    $"{"EGP",-25} {"Flat Interest",18} {"Reducing Balance",18} {"Difference",15}");
+
+Console.WriteLine(
+    $"{"Monthly Installment",-25} {flatInstallment,18:N2} {reducingInstallment,18:N2} {installmentDifference,15:N2}");
+
+Console.WriteLine(
+    $"{"Total Interest",-25} {flatTotalInterest,18:N2} {reducingTotalInterest,18:N2} {interestDifference,15:N2}");
+
+Console.WriteLine(
+    $"{"Total Repayment",-25} {flatTotalRepayment,18:N2} {reducingTotalRepayment,18:N2} {repaymentDifference,15:N2}");
+
+Console.WriteLine($"\nLower Total Cost: {lowerCostPlan}");
+
+Console.WriteLine(new string('-', 95));
+Console.WriteLine("RISK AND ELIGIBILITY");
+
+Console.WriteLine($"Risk Classification: {riskLevel}");
+Console.WriteLine($"Application Decision: {(isApproved ? "APPROVED" : "REJECTED")}");
+
+if (!isApproved)
 {
-    Console.WriteLine("Application decision: APPROVED");
-}
-else
-{
-    Console.WriteLine("Application decision: REJECTED");
-
-    Console.WriteLine("\nRejection reasons:");
+    Console.WriteLine("\nRejection Reasons:");
     Console.WriteLine(rejectionReasons.TrimEnd());
 }
 
@@ -421,3 +432,5 @@ if (isApproved)
             $"{month,-5} {dueDate,-12:dd/MM/yyyy} {opening,15:N2} {payment,12:N2} {interest,12:N2} {principal,12:N2} {scheduleBalance,15:N2}");
     }
 }
+
+Console.WriteLine(new string('=', 95));
