@@ -378,3 +378,46 @@ else
     Console.WriteLine("\nRejection reasons:");
     Console.WriteLine(rejectionReasons.TrimEnd());
 }
+
+if (isApproved)
+{
+    DateTime firstPaymentDate = applicationDate.AddMonths(1);
+
+    DateTime finalPaymentDate =
+        applicationDate.AddMonths(durationMonths);
+
+    Console.WriteLine($"First payment date: {firstPaymentDate:dd/MM/yyyy}");
+    Console.WriteLine($"Final payment date: {finalPaymentDate:dd/MM/yyyy}");
+
+    Console.WriteLine("\n===== MONTHLY REPAYMENT SCHEDULE =====");
+
+    Console.WriteLine(
+        $"{"No.",-5} {"Due Date",-12} {"Opening",15} {"Payment",12} {"Interest",12} {"Principal",12} {"Closing",15}");
+
+    decimal scheduleBalance = requestedAmount;
+
+    for (int month = 1; month <= durationMonths; month++)
+    {
+        DateTime dueDate = applicationDate.AddMonths(month);
+
+        decimal opening = scheduleBalance;
+
+        decimal interest = Math.Round(
+            opening * monthlyInterestRate,
+            2, MidpointRounding.AwayFromZero);
+
+        decimal payment = reducingInstallment;
+
+        if (month == durationMonths)
+        {
+            payment = opening + interest;
+        }
+
+        decimal principal = payment - interest;
+
+        scheduleBalance = opening - principal;
+
+        Console.WriteLine(
+            $"{month,-5} {dueDate,-12:dd/MM/yyyy} {opening,15:N2} {payment,12:N2} {interest,12:N2} {principal,12:N2} {scheduleBalance,15:N2}");
+    }
+}
