@@ -11,23 +11,25 @@ while (remainingAttempts > 0)
     Console.Write("Please enter your PIN: ");
     string? inputPin = Console.ReadLine();
 
-    if (string.IsNullOrWhiteSpace(inputPin))
-    {
-        Console.WriteLine("PIN cannot be empty. Please try again.");
-        continue;
-    }
-
-
     if (inputPin == pin)
     {
         isAuthenticated = true;
         Console.WriteLine("PIN accepted. You are now logged in.");
         break;
     }
-    
+
+    if (string.IsNullOrWhiteSpace(inputPin))
+    {
+        Console.WriteLine("PIN cannot be empty.");
+    }
+    else
+    {
+        Console.WriteLine("Incorrect PIN.");
+    }
+
     remainingAttempts--;
 
-    Console.WriteLine($"Incorrect PIN. You have {remainingAttempts} attempts remaining.");
+    Console.WriteLine($"You have {remainingAttempts} attempts remaining.");
 }
 
 if (!isAuthenticated)
@@ -63,7 +65,15 @@ while (isRunning)
 
     Console.Write("Choose an option: ");
 
-    if (!int.TryParse(Console.ReadLine(), out int choice))
+    string? input = Console.ReadLine();
+
+    if (input == null)
+    {
+        Console.WriteLine("Input stream closed.");
+        return;
+    }
+
+    if (!int.TryParse(input, out int choice))
     {
         Console.WriteLine("Invalid input. Please enter a number.");
         continue;
