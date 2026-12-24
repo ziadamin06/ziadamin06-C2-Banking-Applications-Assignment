@@ -216,3 +216,85 @@ Console.WriteLine($"Current debt ratio: {currentDebtRatio:F2}%");
 Console.WriteLine($"Total monthly debt: {totalMonthlyDebt:N2} EGP");
 Console.WriteLine($"Updated debt ratio: {updatedDebtRatio:F2}%");
 Console.WriteLine($"Remaining income: {remainingIncome:N2} EGP");
+
+decimal annualRate = annualInterestRate / 100m;
+
+// Flat interest plan
+decimal flatTotalInterest = Math.Round(
+    requestedAmount * annualRate * durationMonths / 12m,
+    2, MidpointRounding.AwayFromZero);
+
+decimal flatTotalRepayment =
+    requestedAmount + flatTotalInterest;
+
+decimal flatInstallment = Math.Round(
+    flatTotalRepayment / durationMonths,
+    2, MidpointRounding.AwayFromZero);
+
+decimal reducingTotalInterest = 0m;
+decimal outstandingBalance = requestedAmount;
+
+for (int month = 1; month <= durationMonths; month++)
+{
+    decimal interest = Math.Round(
+        outstandingBalance * monthlyInterestRate,
+        2, MidpointRounding.AwayFromZero);
+
+    decimal payment = reducingInstallment;
+
+    if (month == durationMonths)
+    {
+        payment = outstandingBalance + interest;
+    }
+
+    decimal principal = payment - interest;
+
+    outstandingBalance -= principal;
+    reducingTotalInterest += interest;
+}
+
+decimal reducingTotalRepayment =
+    requestedAmount + reducingTotalInterest;
+
+decimal installmentDifference =
+    Math.Abs(flatInstallment - reducingInstallment);
+
+decimal interestDifference =
+    Math.Abs(flatTotalInterest - reducingTotalInterest);
+
+decimal repaymentDifference =
+    Math.Abs(flatTotalRepayment - reducingTotalRepayment);
+
+string lowerCostPlan;
+
+if (flatTotalRepayment < reducingTotalRepayment)
+{
+    lowerCostPlan = "Flat Interest";
+}
+else if (reducingTotalRepayment < flatTotalRepayment)
+{
+    lowerCostPlan = "Reducing Balance";
+}
+else
+{
+    lowerCostPlan = "Both plans cost the same";
+}
+
+Console.WriteLine("\n===== FINANCING PLANS COMPARISON =====");
+
+Console.WriteLine("\nFlat Interest Plan");
+Console.WriteLine($"Monthly installment: {flatInstallment:N2} EGP");
+Console.WriteLine($"Total interest: {flatTotalInterest:N2} EGP");
+Console.WriteLine($"Total repayment: {flatTotalRepayment:N2} EGP");
+
+Console.WriteLine("\nReducing Balance Plan");
+Console.WriteLine($"Monthly installment: {reducingInstallment:N2} EGP");
+Console.WriteLine($"Total interest: {reducingTotalInterest:N2} EGP");
+Console.WriteLine($"Total repayment: {reducingTotalRepayment:N2} EGP");
+
+Console.WriteLine("\nDifferences");
+Console.WriteLine($"Monthly installment difference: {installmentDifference:N2} EGP");
+Console.WriteLine($"Total interest difference: {interestDifference:N2} EGP");
+Console.WriteLine($"Total repayment difference: {repaymentDifference:N2} EGP");
+
+Console.WriteLine($"\nLower total cost: {lowerCostPlan}");
