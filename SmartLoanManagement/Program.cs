@@ -172,3 +172,47 @@ Console.WriteLine($"Age: {age} years");
 Console.WriteLine($"Employment start date: {employmentStartDate:dd/MM/yyyy}");
 Console.WriteLine($"Employment duration: {employmentMonths} months");
 
+decimal monthlyInterestRate = annualInterestRate / 100m / 12m;
+
+decimal reducingInstallment;
+
+if (monthlyInterestRate == 0)
+{
+    reducingInstallment = requestedAmount / durationMonths;
+}
+else
+{
+    decimal factor = (decimal)Math.Pow(
+        (double)(1m + monthlyInterestRate),
+        durationMonths);
+
+    reducingInstallment =
+        requestedAmount * monthlyInterestRate * factor
+        / (factor - 1m);
+}
+
+reducingInstallment = Math.Round(
+    reducingInstallment, 2, MidpointRounding.AwayFromZero);
+
+decimal disposableIncome =
+    monthlyNetIncome - monthlyLivingExpenses - existingMonthlyDebt;
+
+decimal currentDebtRatio =
+    existingMonthlyDebt / monthlyNetIncome * 100m;
+
+decimal totalMonthlyDebt =
+    existingMonthlyDebt + reducingInstallment;
+
+decimal updatedDebtRatio =
+    totalMonthlyDebt / monthlyNetIncome * 100m;
+
+decimal remainingIncome =
+    monthlyNetIncome - monthlyLivingExpenses - totalMonthlyDebt;
+
+Console.WriteLine("\n===== FINANCIAL ASSESSMENT =====");
+
+Console.WriteLine($"Disposable income: {disposableIncome:N2} EGP");
+Console.WriteLine($"Current debt ratio: {currentDebtRatio:F2}%");
+Console.WriteLine($"Total monthly debt: {totalMonthlyDebt:N2} EGP");
+Console.WriteLine($"Updated debt ratio: {updatedDebtRatio:F2}%");
+Console.WriteLine($"Remaining income: {remainingIncome:N2} EGP");
